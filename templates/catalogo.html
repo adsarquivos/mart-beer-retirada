@@ -1,3 +1,4 @@
+{# Catálogo e formulário do pedido (funcionalidade 1). Cada produto tem um campo qtd_<id>. Produto sem estoque fica desativado. #}
 {% extends "base.html" %}
 {% block conteudo %}
 <form method="post" action="{{ url_for('fazer_pedido') }}">
