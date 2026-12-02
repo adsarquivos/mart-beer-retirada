@@ -6,8 +6,8 @@ from werkzeug.security import generate_password_hash
 pasta = os.path.dirname(os.path.abspath(__file__))
 con = pymysql.connect(
     host=os.getenv("DB_HOST", "localhost"),
-    user=os.getenv("DB_USER", "app"),
-    password=os.getenv("DB_PASS", "app123"),
+    user=os.getenv("DB_USER", "root"),
+    password=os.getenv("DB_PASS", "99705023"),
     charset="utf8mb4",
     autocommit=True,
 )
