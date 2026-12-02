@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<div class="bloco" style="text-align:center">
+  <h2>Pedido reservado!</h2>
+  <p>Apresente este código na loja:</p>
+  <div class="codigo">{{ pedido.codigo_retirada }}</div>
+  <p><b>{{ pedido.nome }}</b> · retirada em <b>{{ pedido.data_hora_retirada.strftime('%d/%m/%Y às %H:%M') }}</b></p>
+  <p>Status: <span class="tag {{ pedido.status }}">{{ pedido.status }}</span></p>
+</div>
+<div class="bloco">
+  <h2>Itens</h2>
+  <table>
+    <tr><th>Produto</th><th class="num">Qtd.</th><th class="num">Unitário</th><th class="num">Subtotal</th></tr>
+    {% for i in itens %}
+    <tr><td>{{ i.nome }}</td><td class="num">{{ i.quantidade }}</td><td class="num">{{ i.preco_unitario|real }}</td><td class="num">{{ i.subtotal|real }}</td></tr>
+    {% endfor %}
+    <tr><th colspan="3">Total a pagar na retirada</th><th class="num">{{ pedido.valor_total|real }}</th></tr>
+  </table>
+</div>
+{% endblock %}

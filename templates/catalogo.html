@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<form method="post" action="{{ url_for('fazer_pedido') }}">
+<div class="bloco">
+  <h2>1. Escolha os produtos</h2>
+  <p class="muted">Peça pelo site e retire na loja: R. Idalina Alves, 281 – Centro. Seg–Sáb 9h às 21h · Dom 9h às 18h.</p>
+  <table>
+    <tr><th>Produto</th><th class="num">Preço</th><th class="num">Disponível</th><th class="num">Qtd.</th></tr>
+    {% set ns = namespace(cat='') %}
+    {% for p in produtos %}
+      {% if p.categoria != ns.cat %}{% set ns.cat = p.categoria %}
+      <tr><td colspan="4"><h3>{{ p.categoria }}</h3></td></tr>{% endif %}
+      <tr>
+        <td>{{ p.nome }}</td>
+        <td class="num">{{ p.preco|real }}</td>
+        <td class="num">{% if p.estoque > 0 %}{{ p.estoque }}{% else %}<span class="esgotado">Esgotado</span>{% endif %}</td>
+        <td class="num"><input class="qtd" type="number" min="0" name="qtd_{{ p.id_produto }}"
+             value="{{ qtds.get(p.id_produto, '') }}" {% if p.estoque == 0 %}disabled{% endif %}></td>
+      </tr>
+    {% endfor %}
+  </table>
+</div>
+<div class="bloco">
+  <h2>2. Seus dados e horário de retirada</h2>
+  <div class="grade">
+    <div><label for="nome">Nome</label><input id="nome" name="nome" value="{{ dados.get('nome','') }}"></div>
+    <div><label for="telefone">Telefone (WhatsApp)</label><input id="telefone" name="telefone" value="{{ dados.get('telefone','') }}" placeholder="(31) 99999-9999"></div>
+    <div><label for="data_nascimento">Data de nascimento</label><input id="data_nascimento" type="date" name="data_nascimento" value="{{ dados.get('data_nascimento','') }}"></div>
+    <div><label for="data_hora_retirada">Retirada (data e hora)</label><input id="data_hora_retirada" type="datetime-local" name="data_hora_retirada" value="{{ dados.get('data_hora_retirada','') }}"></div>
+  </div>
+  <label for="observacao">Observação</label>
+  <input id="observacao" name="observacao" value="{{ dados.get('observacao','') }}" placeholder="Ex.: cerveja gelada">
+  <p class="muted">Venda de bebidas alcoólicas proibida para menores de 18 anos. Pagamento na retirada.</p>
+  <button type="submit">Reservar pedido</button>
+</div>
+</form>
+{% endblock %}

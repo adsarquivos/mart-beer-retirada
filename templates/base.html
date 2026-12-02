@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mart Beer · Peça e retire</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #f7f3ea; color: #221a10; }
+  header { background: #1c1712; color: #f5b400; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
+  header .marca { font-size: 22px; font-weight: 800; letter-spacing: .5px; }
+  header .marca small { display: block; color: #d8cfc0; font-size: 12px; font-weight: 400; }
+  header a { color: #f5b400; text-decoration: none; margin-left: 16px; font-weight: 600; }
+  main { max-width: 1040px; margin: 20px auto; padding: 0 16px; }
+  .bloco { background: #fff; border: 1px solid #e6dccb; border-radius: 10px; padding: 18px 20px; margin-bottom: 16px; }
+  h2 { margin: 0 0 12px; font-size: 18px; }
+  h3 { margin: 14px 0 6px; font-size: 14px; color: #8a6400; text-transform: uppercase; letter-spacing: .5px; }
+  label { display: block; font-size: 13px; font-weight: 600; margin: 8px 0 4px; }
+  input, select, textarea { width: 100%; padding: 8px 10px; font-size: 15px; border: 1px solid #cfc3ad; border-radius: 6px; font-family: inherit; }
+  .grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 7px 8px; border-bottom: 1px solid #eee4d3; text-align: left; vertical-align: top; }
+  th { background: #faf3e2; }
+  .num { text-align: right; }
+  input.qtd { width: 70px; text-align: center; }
+  .esgotado { color: #9a2b1b; font-weight: 600; }
+  button { background: #f5b400; color: #1c1712; border: 0; padding: 10px 18px; font-size: 15px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+  button.peq { padding: 5px 10px; font-size: 13px; }
+  button.cancelar { background: #e9d6d2; color: #7d2216; }
+  .msg { padding: 10px 14px; border-radius: 6px; margin-bottom: 10px; font-size: 14px; }
+  .msg.ok { background: #e6f4e2; border: 1px solid #a8d39c; }
+  .msg.erro { background: #fbe4df; border: 1px solid #e5a294; color: #7d2216; }
+  .codigo { font-size: 40px; font-weight: 800; letter-spacing: 6px; color: #1c1712; background: #f5b400; display: inline-block; padding: 8px 18px; border-radius: 8px; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 10px; }
+  .RESERVADO { background: #fff0c2; } .PRONTO { background: #d7ecff; } .RETIRADO { background: #dcf1d6; } .CANCELADO { background: #f0d9d4; }
+  .contadores { display: flex; gap: 10px; }
+  .contadores div { flex: 1; text-align: center; padding: 8px; border-radius: 8px; font-size: 13px; }
+  .contadores b { display: block; font-size: 22px; }
+  .muted { color: #7a6f60; font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="marca">MART BEER<small>Bebidas e Conveniência · São José da Lapa/MG</small></div>
+  <nav>
+    {% if session.get('id_usuario') %}
+      <a href="{{ url_for('painel') }}">Painel</a><a href="{{ url_for('sair_loja') }}">Sair ({{ session.get('usuario') }})</a>
+    {% else %}
+      <a href="{{ url_for('catalogo') }}">Fazer pedido</a><a href="{{ url_for('login_loja') }}">Área da loja</a>
+    {% endif %}
+  </nav>
+</header>
+<main>
+  {% with msgs = get_flashed_messages(with_categories=true) %}
+    {% for c, m in msgs %}<div class="msg {{ c }}">{{ m }}</div>{% endfor %}
+  {% endwith %}
+  {% block conteudo %}{% endblock %}
+</main>
+</body>
+</html>

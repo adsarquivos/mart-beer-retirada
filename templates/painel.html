@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<div class="bloco">
+  <form method="get" style="display:flex;gap:10px;align-items:flex-end">
+    <div style="flex:1"><h2>Pedidos para retirada</h2></div>
+    <div><label for="dia">Dia</label><input id="dia" type="date" name="dia" value="{{ dia }}"></div>
+    <div><button type="submit">Filtrar</button></div>
+  </form>
+  <div class="contadores" style="margin-top:12px">
+    {% for s, n in contagem.items() %}<div class="{{ s }}"><b>{{ n }}</b>{{ s }}</div>{% endfor %}
+  </div>
+</div>
+<div class="bloco">
+  <table>
+    <tr><th>Hora</th><th>Código</th><th>Cliente</th><th>Itens</th><th class="num">Total</th><th>Status</th><th>Ação</th></tr>
+    {% for p in pedidos %}
+    <tr>
+      <td>{{ p.data_hora_retirada.strftime('%H:%M') }}</td>
+      <td><b>{{ p.codigo_retirada }}</b></td>
+      <td>{{ p.nome }}<br><span class="muted">{{ p.telefone }}</span></td>
+      <td>{% for i in p.itens %}{{ i.quantidade }}× {{ i.nome }}<br>{% endfor %}
+          {% if p.observacao %}<span class="muted">Obs.: {{ p.observacao }}</span>{% endif %}</td>
+      <td class="num">{{ p.valor_total|real }}</td>
+      <td><span class="tag {{ p.status }}">{{ p.status }}</span></td>
+      <td>
+        <form method="post" action="{{ url_for('mudar_status', id_pedido=p.id_pedido) }}" style="display:flex;gap:4px;flex-wrap:wrap">
+          <input type="hidden" name="dia" value="{{ dia }}">
+          {% if p.status == 'RESERVADO' %}<button class="peq" name="status" value="PRONTO">Separado</button>{% endif %}
+          {% if p.status == 'PRONTO' %}<button class="peq" name="status" value="RETIRADO">Retirado</button>{% endif %}
+          {% if p.status in ('RESERVADO','PRONTO') %}<button class="peq cancelar" name="status" value="CANCELADO">Cancelar</button>{% endif %}
+        </form>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="7" class="muted">Nenhum pedido para este dia.</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}
