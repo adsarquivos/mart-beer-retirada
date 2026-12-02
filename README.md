@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Mart Beer · Peça e Retire
 
 Site de reservas e pedidos para retirada na loja da Distribuidora Mart Beer (São José da Lapa/MG).
@@ -55,3 +56,7 @@ mart-beer-retirada/
 ├── requirements.txt
 └── templates/        # telas HTML
 ```
+=======
+# mart-beer-retirada
+Projeto acadêmico desenvolvido para a disciplina de Projeto Integrado, consistindo em um sistema de gestão de pedidos e retirada de produtos para a distribuidora Mart Beer.
+>>>>>>> origin/main
